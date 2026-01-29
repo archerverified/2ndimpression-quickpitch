@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2nd Impression | Reputation Management</title>
+    <meta name="description" content="Expert reputation management that removes unwanted online content.">
+
+    <style>
+        /* ===========================================
+           FONT FACES - Local Fonts
+           Using your workspace fonts
+           =========================================== */
+        @font-face {
+            font-family: 'Product Sans';
+            src: url('Assets/Assets/Product Sans Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Product Sans';
+            src: url('Assets/Assets/Product Sans Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Product Sans';
+            src: url('Assets/Assets/Product Sans Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Product Sans';
+            src: url('Assets/Assets/Product Sans Black.ttf') format('truetype');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Roca';
+            src: url('Assets/Assets/Roca Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Roca';
+            src: url('Assets/Assets/Roca Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Roca';
+            src: url('Assets/Assets/Roca Black.ttf') format('truetype');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Roca';
+            src: url('Assets/Assets/Roca Heavy.ttf') format('truetype');
+            font-weight: 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ===========================================
+           CSS DESIGN TOKENS
+           Exact 2nd Impression brand specifications
+           =========================================== */
+        :root {
+            /* Brand Colors */
+            --primary: #0048FF;
+            --primary-hover: #0040DD;
+            --white: #FFFFFF;
+            --black: #111111;
+            --text-muted: #6B6B6B;
+            --red-impact: #E53935;
+
+            /* Typography */
+            --font-display: 'Roca', sans-serif;
+            --font-body: 'Product Sans', sans-serif;
+
+            /* Exact sizes from PPTX */
+            --text-label: 9.03px;
+            --text-title: 33px;
+            --text-body: 12px;
+            --text-feature: 13.5px;
+            --text-nav-btn: 15px;
+            --text-footer: 7.5px;
+
+            /* Shadows - from brand */
+            --shadow-card: 0px 1px 3px rgba(161, 161, 161, 0.1),
+                           0px 6px 6px rgba(161, 161, 161, 0.09),
+                           0px 13px 8px rgba(161, 161, 161, 0.05),
+                           0px 23px 9px rgba(161, 161, 161, 0.01);
+            --shadow-button: 0px 1px 2px rgba(0, 0, 0, 0.1),
+                             0px 3px 3px rgba(0, 0, 0, 0.09),
+                             0px 7px 4px rgba(0, 0, 0, 0.05),
+                             0px 12px 5px rgba(0, 0, 0, 0.01);
+
+            /* Animation */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration: 0.6s;
+
+            /* Slide dimensions (matching PPTX 10" x 5.62") */
+            --slide-aspect: 10 / 5.62;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--white);
+            color: var(--black);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ===========================================
+           SLIDE LAYOUT
+           Each slide fills viewport, centered content
+           =========================================== */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--white);
+            padding: 2rem;
+        }
+
+        .slide-inner {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ===========================================
+           HEADER / LOGO
+           Centered at top of each slide
+           =========================================== */
+        .logo {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-feature);
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0;
+        }
+
+        .slide.blue-bg .logo {
+            color: var(--white);
+        }
+
+        /* ===========================================
+           TYPOGRAPHY - Exact PPTX Specs
+           =========================================== */
+        .label {
+            font-family: var(--font-body);
+            font-size: var(--text-label);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .slide.blue-bg .label {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .title {
+            font-family: var(--font-body);
+            font-size: var(--text-title);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--black);
+            letter-spacing: -0.01em;
+        }
+
+        .title-accent {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .slide.blue-bg .title,
+        .slide.blue-bg .title-accent {
+            color: var(--white);
+        }
+
+        .subtitle {
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 400;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0.75rem auto 0;
+            line-height: 1.5;
+        }
+
+        .slide.blue-bg .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ===========================================
+           FEATURES ROW
+           Checkmarks with feature text
+           =========================================== */
+        .features-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-body);
+            font-size: var(--text-feature);
+            font-weight: 400;
+            color: var(--black);
+        }
+
+        .feature-icon {
+            width: 12px;
+            height: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===========================================
+           NAVIGATION BUTTON
+           Blue pill button with arrow
+           =========================================== */
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: var(--text-nav-btn);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: var(--shadow-button);
+            transition: all 0.25s ease;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 72, 255, 0.25);
+        }
+
+        .nav-btn.white {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .nav-btn.white:hover {
+            background: #f5f5f5;
+        }
+
+        .nav-btn-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+        }
+
+        .nav-btn-arrow svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===========================================
+           PROBLEM CARDS - Emoji Cards
+           =========================================== */
+        .problem-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .problem-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 0.75rem 0.5rem;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .problem-icon {
+            font-size: 18px;
+            margin-bottom: 0.35rem;
+            line-height: 1;
+        }
+
+        .problem-title {
+            font-family: var(--font-body);
+            font-size: 6.5px;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+            line-height: 1.3;
+        }
+
+        .problem-impact {
+            font-family: var(--font-body);
+            font-size: 8.5px;
+            font-weight: 600;
+            color: var(--red-impact);
+        }
+
+        /* ===========================================
+           CATEGORY ROW - Bottom stats
+           =========================================== */
+        .category-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .category-name {
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 400;
+            color: var(--black);
+            margin-bottom: 0.15rem;
+        }
+
+        .category-impact {
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--red-impact);
+        }
+
+        /* ===========================================
+           SLIDE 3: PROCESS IMAGE
+           =========================================== */
+        .process-container {
+            position: relative;
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .process-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .process-features {
+            position: absolute;
+            right: 1rem;
+            bottom: 5rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .process-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-body);
+            font-size: var(--text-feature);
+            font-weight: 400;
+            color: var(--black);
+            margin-bottom: 0.4rem;
+        }
+
+        .process-feature:last-child {
+            margin-bottom: 0;
+        }
+
+        .process-check {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+
+        .process-check svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ===========================================
+           SLIDES 4 & 5: VIDEO
+           Looping video with thumbnail
+           =========================================== */
+        .video-container {
+            width: 100%;
+            max-width: 525px;
+            margin: 1rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            background: #f0f0f0;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: auto;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* ===========================================
+           SLIDE 6: CTA (Blue Background)
+           =========================================== */
+        .blue-bg {
+            background: var(--primary);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button-group {
+            text-align: center;
+        }
+
+        .cta-sublabel {
+            font-family: var(--font-body);
+            font-size: 9px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.4rem;
+        }
+
+        /* ===========================================
+           FOOTER LINK
+           Bottom right corner
+           =========================================== */
+        .footer-link {
+            position: absolute;
+            bottom: 1.25rem;
+            right: 1.5rem;
+            font-family: var(--font-body);
+            font-size: var(--text-footer);
+            font-weight: 400;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .slide.blue-bg .footer-link {
+            color: var(--black);
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           Scroll-triggered reveals
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration) var(--ease-out-expo),
+                        transform var(--duration) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.15s; }
+        .reveal-delay-3 { transition-delay: 0.2s; }
+        .reveal-delay-4 { transition-delay: 0.25s; }
+        .reveal-delay-5 { transition-delay: 0.3s; }
+        .reveal-delay-6 { transition-delay: 0.35s; }
+
+        .problem-card,
+        .category-card {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s var(--ease-out-expo),
+                        transform 0.4s var(--ease-out-expo);
+        }
+
+        .slide.visible .problem-card,
+        .slide.visible .category-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide.visible .problem-card:nth-child(1),
+        .slide.visible .category-card:nth-child(1) { transition-delay: 0.25s; }
+        .slide.visible .problem-card:nth-child(2),
+        .slide.visible .category-card:nth-child(2) { transition-delay: 0.35s; }
+        .slide.visible .problem-card:nth-child(3),
+        .slide.visible .category-card:nth-child(3) { transition-delay: 0.45s; }
+        .slide.visible .problem-card:nth-child(4),
+        .slide.visible .category-card:nth-child(4) { transition-delay: 0.55s; }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(17, 17, 17, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            padding: 0;
+        }
+
+        .nav-dot:hover {
+            background: rgba(17, 17, 17, 0.4);
+            transform: scale(1.2);
+        }
+
+        .nav-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1000;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
+        }
+
+        /* ===========================================
+           RESPONSIVE
+           =========================================== */
+        @media (max-width: 768px) {
+            :root {
+                --text-title: 26px;
+                --text-body: 11px;
+                --text-feature: 12px;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+
+            .problem-cards,
+            .category-row {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 320px;
+            }
+
+            .features-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .process-features {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                margin-top: 1rem;
+                text-align: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .video-container {
+                max-width: 100%;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal,
+            .problem-card,
+            .category-card {
+                transition: opacity 0.2s ease;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots" id="nav-dots" aria-label="Slide navigation"></nav>
+
+    <!-- ========================================
+         SLIDE 1: TITLE
+         ======================================== -->
+    <section class="slide" data-slide="1">
+        <div class="slide-inner">
+            <p class="logo reveal reveal-delay-1">2nd Impression</p>
+
+            <p class="label reveal reveal-delay-2">REPUTATION MANAGEMENT</p>
+
+            <h1 class="title reveal reveal-delay-3">
+                Cleaning up the internet...
+                <span class="title-accent">1 bad link at a time</span>
+            </h1>
+
+            <p class="subtitle reveal reveal-delay-4">
+                Expert reputation management that removes unwanted online content.<br>
+                Everything from negative Google Reviews to content on social media.
+            </p>
+
+            <div class="features-row reveal reveal-delay-5">
+                <div class="feature-item">
+                    <span class="feature-icon">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="6" cy="6" r="6" fill="#0048FF"/>
+                            <path d="M3.5 6L5.5 8L8.5 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span>Same Week Results</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="6" cy="6" r="6" fill="#0048FF"/>
+                            <path d="M3.5 6L5.5 8L8.5 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span>100% Policy Based</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">
+                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="6" cy="6" r="6" fill="#0048FF"/>
+                            <path d="M3.5 6L5.5 8L8.5 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span>DMCA & GMP Certified</span>
+                </div>
+            </div>
+
+            <button class="nav-btn reveal reveal-delay-6" onclick="goToSlide(1)">
+                Scroll Down
+                <span class="nav-btn-arrow">⬇️</span>
+            </button>
+        </div>
+        <a href="https://2ndimpression.co" class="footer-link" target="_blank">2ndimpression.co</a>
+    </section>
+
+    <!-- ========================================
+         SLIDE 2: THE PROBLEM
+         ======================================== -->
+    <section class="slide" data-slide="2">
+        <div class="slide-inner">
+            <p class="logo reveal reveal-delay-1">2nd Impression</p>
+
+            <p class="label reveal reveal-delay-2">THE MAIN PROBLEM</p>
+
+            <h1 class="title reveal reveal-delay-3">
+                One bad post can
+                <span class="title-accent">cost you thousands</span>
+            </h1>
+
+            <p class="subtitle reveal reveal-delay-4">
+                Negative content spreads fast and stays online forever.<br>
+                Every day it exists, you're losing money, customers, and opportunities.
+            </p>
+
+            <div class="category-row">
+                <div class="category-card">
+                    <div class="category-name">Negative Reviews</div>
+                    <div class="category-impact">-32% Revenue</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-name">AI Search Results</div>
+                    <div class="category-impact">-41% Revenue</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-name">Defaming Articles</div>
+                    <div class="category-impact">-17% Revenue</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-name">Social Attacks</div>
+                    <div class="category-impact">-27% Revenue</div>
+                </div>
+            </div>
+
+            <button class="nav-btn reveal reveal-delay-5" onclick="goToSlide(2)">
+                The Process
+                <span class="nav-btn-arrow">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <a href="https://2ndimpression.co" class="footer-link" target="_blank">2ndimpression.co</a>
+    </section>
+
+    <!-- ========================================
+         SLIDE 3: THE PROCESS
+         ======================================== -->
+    <section class="slide" data-slide="3">
+        <div class="slide-inner">
+            <div class="process-container reveal reveal-delay-1">
+                <img src="pptx-assets/image-3-1.png" alt="2nd Impression Process Diagram" class="process-image">
+
+                <div class="process-features">
+                    <div class="process-feature">
+                        <span class="process-check">
+                            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="6" cy="6" r="6" fill="#0048FF"/>
+                                <path d="M3.5 6L5.5 8L8.5 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>Legal Workflows</span>
+                    </div>
+                    <div class="process-feature">
+                        <span class="process-check">
+                            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="6" cy="6" r="6" fill="#0048FF"/>
+                                <path d="M3.5 6L5.5 8L8.5 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>US + Thai Law Partner</span>
+                    </div>
+                    <div class="process-feature">
+                        <span class="process-check">
+                            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="6" cy="6" r="6" fill="#0048FF"/>
+                                <path d="M3.5 6L5.5 8L8.5 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span>Vetted Google Connections</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="nav-btn reveal reveal-delay-2" onclick="goToSlide(3)">
+                Keep Going
+                <span class="nav-btn-arrow">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <a href="https://2ndimpression.co" class="footer-link" target="_blank">2ndimpression.co</a>
+    </section>
+
+    <!-- ========================================
+         SLIDE 4: EXPECTATIONS
+         ======================================== -->
+    <section class="slide" data-slide="4">
+        <div class="slide-inner">
+            <p class="logo reveal reveal-delay-1">2nd Impression</p>
+
+            <p class="label reveal reveal-delay-2">EXPECTATIONS</p>
+
+            <div class="video-container reveal reveal-delay-3">
+                <video autoplay loop muted playsinline poster="pptx-assets/image-4-3.png">
+                    <source src="pptx-assets/media-4-1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <button class="nav-btn reveal reveal-delay-4" onclick="goToSlide(4)">
+                You're Close
+                <span class="nav-btn-arrow">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <a href="https://2ndimpression.co" class="footer-link" target="_blank">2ndimpression.co</a>
+    </section>
+
+    <!-- ========================================
+         SLIDE 5: 2025 RESULTS
+         ======================================== -->
+    <section class="slide" data-slide="5">
+        <div class="slide-inner">
+            <p class="logo reveal reveal-delay-1">2nd Impression</p>
+
+            <p class="label reveal reveal-delay-2">2025 RESULTS</p>
+
+            <div class="video-container reveal reveal-delay-3">
+                <video autoplay loop muted playsinline poster="pptx-assets/image-5-3.png">
+                    <source src="pptx-assets/media-5-1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <button class="nav-btn reveal reveal-delay-4" onclick="goToSlide(5)">
+                Last Stop
+                <span class="nav-btn-arrow">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+        <a href="https://2ndimpression.co" class="footer-link" target="_blank">2ndimpression.co</a>
+    </section>
+
+    <!-- ========================================
+         SLIDE 6: CTA
+         ======================================== -->
+    <section class="slide blue-bg" data-slide="6">
+        <div class="slide-inner">
+            <p class="logo reveal reveal-delay-1">2nd Impression</p>
+
+            <p class="label reveal reveal-delay-2">REPUTATION MANAGEMENT</p>
+
+            <h1 class="title reveal reveal-delay-3">
+                Get ready to fix your
+                <span class="title-accent">2nd impression</span>
+            </h1>
+
+            <p class="subtitle reveal reveal-delay-4">
+                Start removing content as early as this week & settle post-removal.<br>
+                Reputation service pricing varies. Each removal comes with warranties.<br>
+                24/7 AI-enabled monitoring & removals available.
+            </p>
+
+            <div class="cta-buttons reveal reveal-delay-5">
+                <div class="cta-button-group">
+                    <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0wA66iSpGpWfL_9Jnyc-PJd6Kfzyzce9QWik_OSpnbWSOcBLoOSBSQA98okufAE0NIy5MlL5YA?gv=true" class="nav-btn white" target="_blank">Contact</a>
+                    <p class="cta-sublabel">Book a free consultation</p>
+                </div>
+                <div class="cta-button-group">
+                    <a href="https://chatgpt.com/g/g-695d300d075481918e136c3455a39d36-business-reviews-policy-appeals-assistant" class="nav-btn white" target="_blank">GPT Review AI</a>
+                    <p class="cta-sublabel">Free ChatGPT Removal AI</p>
+                </div>
+            </div>
+        </div>
+        <a href="https://2ndimpression.co" class="footer-link" target="_blank">2ndimpression.co</a>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.navDotsContainer = document.getElementById('nav-dots');
+                this.progressBar = document.getElementById('progress');
+                this.currentSlide = 0;
+
+                this.init();
+            }
+
+            init() {
+                this.createNavDots();
+                this.setupIntersectionObserver();
+                this.setupKeyboardNavigation();
+                this.setupTouchNavigation();
+                this.updateProgress();
+
+                // Make first slide visible
+                this.slides[0].classList.add('visible');
+            }
+
+            createNavDots() {
+                this.slides.forEach((slide, index) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'nav-dot';
+                    dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                    this.navDotsContainer.appendChild(dot);
+                });
+
+                this.navDots = this.navDotsContainer.querySelectorAll('.nav-dot');
+                this.navDots[0].classList.add('active');
+            }
+
+            setupIntersectionObserver() {
+                const options = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.5
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const slideIndex = parseInt(entry.target.dataset.slide) - 1;
+                            this.currentSlide = slideIndex;
+                            this.updateNavDots();
+                            this.updateProgress();
+
+                            // Auto-play videos when slide is visible
+                            const video = entry.target.querySelector('video');
+                            if (video) {
+                                video.play().catch(() => {});
+                            }
+                        } else {
+                            // Pause videos when slide is not visible
+                            const video = entry.target.querySelector('video');
+                            if (video) {
+                                video.pause();
+                            }
+                        }
+                    });
+                }, options);
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            setupKeyboardNavigation() {
+                document.addEventListener('keydown', (e) => {
+                    switch(e.key) {
+                        case 'ArrowDown':
+                        case ' ':
+                        case 'PageDown':
+                        case 'ArrowRight':
+                            e.preventDefault();
+                            this.nextSlide();
+                            break;
+                        case 'ArrowUp':
+                        case 'PageUp':
+                        case 'ArrowLeft':
+                            e.preventDefault();
+                            this.prevSlide();
+                            break;
+                        case 'Home':
+                            e.preventDefault();
+                            this.goToSlide(0);
+                            break;
+                        case 'End':
+                            e.preventDefault();
+                            this.goToSlide(this.slides.length - 1);
+                            break;
+                    }
+                });
+            }
+
+            setupTouchNavigation() {
+                let touchStartY = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.changedTouches[0].screenY;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    const touchEndY = e.changedTouches[0].screenY;
+                    const diff = touchStartY - touchEndY;
+
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) {
+                            this.nextSlide();
+                        } else {
+                            this.prevSlide();
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.slides.length - 1) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            goToSlide(index) {
+                if (index >= 0 && index < this.slides.length) {
+                    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                    this.currentSlide = index;
+                    this.updateNavDots();
+                    this.updateProgress();
+                }
+            }
+
+            updateNavDots() {
+                this.navDots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === this.currentSlide);
+                });
+            }
+
+            updateProgress() {
+                const progress = (this.currentSlide + 1) / this.slides.length;
+                this.progressBar.style.transform = `scaleX(${progress})`;
+            }
+        }
+
+        // Global function for button onclick
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            if (index >= 0 && index < slides.length) {
+                slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            new SlidePresentation();
+        });
+    </script>
+</body>
+</html>
